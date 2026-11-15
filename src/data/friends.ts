@@ -6,6 +6,11 @@ type FriendSpec = {
 
 export const friends: FriendSpec[] = [
 	{
+		name: "Caleb",
+		avatar: "https://lanyard.rest/396996983837163521.webp",
+		href: "https://ipv4.army/r/veyro",
+	},
+	{
 		name: "SerStars",
 		avatar: "https://github.com/serstars.png",
 		href: "https://github.com/serstars",
