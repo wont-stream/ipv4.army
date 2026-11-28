@@ -9,7 +9,7 @@ export const Friends = () => {
 		<div>
 			<Label>Friends</Label>
 			<div className="friends">
-				{friends.map((friend) => (
+				{friends.people.map((friend) => (
 					<a
 						key={friend.name}
 						className="friend"
@@ -20,7 +20,7 @@ export const Friends = () => {
 					>
 						<Image
 							className="avatar circle large"
-							src={friend.avatar}
+							src={`https://${friends.instances[friend.instance]}/${friend.id}.webp`}
 							alt={`${friend.name}'s avatar`}
 							width={84}
 							height={84}
