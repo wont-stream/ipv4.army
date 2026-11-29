@@ -1,4 +1,3 @@
-import { type Format, makeBadge } from "badge-maker";
 import { serve } from "bun";
 import { cache } from "./data/cache";
 import { defaultHeaders } from "./data/defaultHeaders";
@@ -72,20 +71,6 @@ const server = serve({
 					"Content-Type": "image/png",
 				},
 			});
-		},
-
-		"/api/badge": async (req) => {
-			const { searchParams } = new URL(req.url);
-
-			return new Response(
-				makeBadge(searchParams.toJSON() as unknown as Format),
-				{
-					headers: {
-						...defaultHeaders,
-						"Content-Type": "image/svg+xml",
-					},
-				},
-			);
 		},
 
 		"/api/ok": new Response(),

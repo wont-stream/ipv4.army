@@ -16,7 +16,6 @@
 	"dependencies": {
 		"@material-symbols-svg/react": "^0.14.0",
 		"@material/material-color-utilities": "^0.4.0",
-		"badge-maker": "^6.0.0",
 		"beercss": "^5.0.3",
 		"bun-cache": "^2.0.0",
 		"react": "^19.3.1",
@@ -27,7 +26,6 @@
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.5.13",
-		"@cloudflare/workers-types": "^5.20261129.1",
 		"@types/bun": "latest",
 		"@types/react": "^19.3.3",
 		"@types/react-dom": "^19.3.0"
