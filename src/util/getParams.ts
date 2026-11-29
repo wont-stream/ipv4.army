@@ -1,3 +1,5 @@
+import type { Request as WorkerRequest, ExecutionContext } from "@cloudflare/workers-types"
+
 export const getParams = (req: Bun.BunRequest<"/*">, params: string[]) => {
 	const { searchParams } = new URL(req.url);
 
@@ -11,7 +13,7 @@ export const getParams = (req: Bun.BunRequest<"/*">, params: string[]) => {
 };
 
 
-export const getWorkerParams = (req: Request, params: string[]) => {
+export const getWorkerParams = (req: WorkerRequest, params: string[]) => {
 	const { searchParams } = new URL(req.url);
 
 	return params.reduce(
