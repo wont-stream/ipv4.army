@@ -30,7 +30,7 @@ export const DiscordProvider = () => {
 
 	useLanyard(site.discordUserId, {
 		initialData,
-		api: { hostname },
+		api: { hostname, secure: true },
 	});
 
 	return null;
