@@ -1,22 +1,16 @@
 import { type Format, makeBadge } from "badge-maker";
-import { serve } from "bun";
-import { cache } from "./data/cache";
 import { defaultHeaders } from "./data/defaultHeaders";
 import { checkURL } from "./util/checkURL";
-import { getParams } from "./util/getParams";
+import { getWorkerParams } from "./util/getParams";
 import { materialDynamicColors } from "./util/mdc";
-import { middleware } from "./util/middleware";
+import { workerMiddleware } from "./util/middleware";
 
-let kv: Record<string, string> = {};
-
-const server = serve({
-	routes: {
-
-		"/api/color": async (req) => {
-			const middlewareResult = middleware(req);
+const routes = {
+		/*"/api/color": async (req: Request) => {
+			const middlewareResult = workerMiddleware(req);
 			if (middlewareResult) return middlewareResult;
 
-			const { src, color } = getParams(req, ["src", "color"]);
+			const { src, color } = getWorkerParams(req, ["src", "color"]);
 
 			const value = src ?? color;
 
@@ -33,39 +27,30 @@ const server = serve({
 					"Content-Type": "text/plain",
 				},
 			});
-		},
+		},*/
 
-		"/api/placeholder": async (req) => {
-			const middlewareResult = middleware(req);
+		"/api/placeholder": async (req: Request) => {
+			const middlewareResult = workerMiddleware(req);
 			if (middlewareResult) return middlewareResult;
 
-			const { src } = getParams(req, ["src"]);
+			const { src } = getWorkerParams(req, ["src"]);
 
 			if (!src) return new Response("Missing src parameter", { status: 400 });
 			if (!checkURL(src)) {
 				return new Response("Unauthorized", { status: 403 });
 			}
 
-			const key = Bun.hash.rapidhash(src).toString();
-			let res = cache.placeholder.get(key) as string | null;
+	const full = `https://wsrv.nl?${new URLSearchParams({
+		output: "png",
+		url: src ?? "",
+		w: "32",
+		h: "32",
+	})}`;
 
-			if (!res) {
-				const imageReq = await fetch(src);
-				const image = new Bun.Image(await imageReq.arrayBuffer());
-
-				res = await image.placeholder();
-				cache.placeholder.put(key, res, 60_000);
-			}
-
-			return new Response(await (await fetch(res)).arrayBuffer(), {
-				headers: {
-					...defaultHeaders,
-					"Content-Type": "image/png",
-				},
-			});
+			return Response.redirect(full)
 		},
 
-		"/api/badge": async (req) => {
+		"/api/badge": async (req: Request) => {
 			const { searchParams } = new URL(req.url);
 
 			return new Response(
@@ -81,21 +66,8 @@ const server = serve({
 
 		"/api/ok": new Response(),
 
-		"/r/:key": async (req) => {
-			const { key } = req.params;
-
-			if (!kv[key]) {
-				const kvReq = await fetch(
-					"https://lanyard.creations.works/v1/users/1383584342105919559",
-				);
-				const kvData = (await kvReq.json()) as {
-					data: { kv: Record<string, string> };
-				};
-
-				kv = kvData.data.kv;
-			}
-
-			const urlKey = kv[key];
+		"/r/:key": async () => {
+			const urlKey = "https://ipv4.army";
 			if (!urlKey) return Response.redirect("/", 307);
 
 			const url = new URL(urlKey);
@@ -103,32 +75,23 @@ const server = serve({
 
 			return Response.redirect(url, 307);
 		},
+	}
 
-		// for stupidity
-		"/public/*": async (req) => {
-			try {
-				const url = new URL(req.url);
-				return Response.redirect(url.pathname.replace("/public", ""), 301);
-			} catch (e) {
-				return new Response(e as string);
+const fetch = async (request: Request): Promise<Response> => {
+		const url = new URL(request.url);
+
+		if (url.pathname.startsWith("/api/")) {
+			const route = (Object.keys(routes) as (keyof typeof routes)[]).find((route) =>
+				url.pathname.startsWith(route),
+			);
+
+			if (route) {
+				const handler = routes[route];
+				return typeof handler === "function" ? await handler(request) : handler;
 			}
-		},
-		"/*": { dir: "./public" },
-	},
+		}
 
-	fetch: async (_req, _server) => {
-		return Response.redirect("/", 307);
-	},
+		return new Response("Not Found", { status: 404 });
+	}
 
-	development: process.env.NODE_ENV !== "production" && {
-		hmr: true,
-		console: true,
-	},
-});
-
-console.log(`🚀 Server running at ${server.url}`);
-
-// just in case..
-setInterval(Bun.gc, 60_000);
-
-process.on("uncaughtException", console.error);
+	export default {fetch}

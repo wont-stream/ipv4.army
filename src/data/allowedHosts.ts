@@ -4,4 +4,6 @@ export const allowedHosts = [
 	"heliopolis.live",
 	"github.com",
 	"i.scdn.co",
+	"lanyard.creations.works",
+	"lanyard.rest",
 ];
