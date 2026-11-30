@@ -102,7 +102,7 @@ const server = serve({
 				);
 				return Response.json({
 					...(await res.json()),
-					redirect: redirects[body.key as keyof typeof redirects] ?? null,
+					redirect: `${redirects[body.key as keyof typeof redirects] || "https://ipv4.army"}?utm_source=ipv4.army&utm_medium=redirect&utm_campaign=${body.key}&ref=ipv4.army`,
 				});
 			} catch (error) {
 				console.error("Turnstile validation error:", error);
