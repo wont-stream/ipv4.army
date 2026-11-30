@@ -17,7 +17,7 @@ export const friends: {
 		{
 			name: "Caleb",
 			id: "396996983837163521",
-			href: "https://github.com/luckyz-z",
+			href: "https://ipv4.army/r/veyro",
 			instance: "public",
 		},
 		{
