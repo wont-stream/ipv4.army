@@ -13,14 +13,14 @@ export const DiscordProvider = () => {
 		(async () => {
 			try {
 				const data = await get(site.discordUserId, {
-					api: { hostname: friends.instances.public },
+					api: { hostname: friends.instances.public, secure: true },
 				});
 				setInitialData(data);
 			} catch (_e) {
 				setHostname(friends.instances.atums);
 				try {
 					const data = await get(site.discordUserId, {
-						api: { hostname: friends.instances.atums },
+						api: { hostname: friends.instances.atums, secure: true },
 					});
 					setInitialData(data);
 				} catch (_e2) {}
