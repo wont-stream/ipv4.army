@@ -13,7 +13,7 @@ export const Friends = () => {
 					<a
 						key={friend.name}
 						className="friend"
-						href={friend.href}
+						href={`${friend.href}?ref=ipv4.army`}
 						target="_blank"
 						rel="noreferrer"
 						aria-label={`Visit ${friend.name}'s website`}
