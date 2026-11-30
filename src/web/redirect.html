@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Redirecting...</title>
+    <meta name="color-scheme" content="dark light" />
+    <link rel="preconnect" href="https://challenges.cloudflare.com" />
+
+    <script
+      src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
+      async
+      defer
+    ></script>
+
+    <script
+      defer
+      src="https://insight.ipv4.army/script.js?siteId=33f632d2-29d7-4f79-a6a8-15421066a808"
+    ></script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="turnstile-container"></div>
+    <script type="module" defer>
+      const init = () => {
+        if (!window.turnstile) {
+          setTimeout(init, 1);
+          return;
+        }
+        turnstile.render("#turnstile-container", {
+          sitekey: "0x4AAAAAAGZFPIs6B5IZ4gRF",
+          callback: async (token) => {
+            const res = await fetch("/api/redirect", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({
+                token,
+                key: location.pathname.replace("/r/", ""),
+              }),
+            });
+            const data = await res.json();
+            if (data.success && data.redirect) {
+              location.href = data.redirect;
+            } else {
+              console.error("Redirect failed:", data);
+            }
+          },
+        });
+      };
+      init();
+    </script>
+  </body>
+</html>

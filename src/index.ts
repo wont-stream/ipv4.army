@@ -1,13 +1,12 @@
 import { serve } from "bun";
 import { cache } from "./data/cache";
 import { defaultHeaders } from "./data/defaultHeaders";
+import { redirects } from "./data/redirects";
 import { checkURL } from "./util/checkURL";
 import { getParams } from "./util/getParams";
 import { materialDynamicColors } from "./util/mdc";
 import { middleware } from "./util/middleware";
 import index from "./web/index.html";
-
-let kv: Record<string, string> = {};
 
 const server = serve({
 	routes: {
@@ -73,30 +72,50 @@ const server = serve({
 			});
 		},
 
-		"/api/ok": new Response(),
+		"/api/redirect": async (req) => {
+			const middlewareResult = middleware(req);
+			if (middlewareResult) return middlewareResult;
 
-		"/r/:key": async (req) => {
-			const { key } = req.params;
+			const body = await req.json();
 
-			if (!kv[key]) {
-				const kvReq = await fetch(
-					"https://lanyard.creations.works/v1/users/1383584342105919559",
-				);
-				const kvData = (await kvReq.json()) as {
-					data: { kv: Record<string, string> };
-				};
-
-				kv = kvData.data.kv;
+			if (!body.key || !body.token) {
+				return new Response("Missing key or token", { status: 400 });
 			}
 
-			const urlKey = kv[key];
-			if (!urlKey) return Response.redirect("/", 307);
-
-			const url = new URL(urlKey);
-			url.searchParams.set("ref", "ipv4.army");
-
-			return Response.redirect(url, 307);
+			try {
+				const res = await fetch(
+					"https://challenges.cloudflare.com/turnstile/v0/siteverify",
+					{
+						method: "POST",
+						headers: {
+							"Content-Type": "application/json",
+						},
+						body: JSON.stringify({
+							secret: process.env.REDIR_SECRET_KEY,
+							response: body.token,
+							remoteip:
+								req.headers.get("CF-Connecting-IP") ||
+								req.headers.get("X-Forwarded-For") ||
+								"unknown",
+						}),
+					},
+				);
+				return Response.json({
+					...(await res.json()),
+					redirect: redirects[body.key as keyof typeof redirects] ?? null,
+				});
+			} catch (error) {
+				console.error("Turnstile validation error:", error);
+				return Response.json({
+					success: false,
+					"error-codes": ["internal-error"],
+				});
+			}
 		},
+
+		"/api/ok": new Response(),
+
+		"/r/:key": Bun.file("./src/web/redirect.html"),
 
 		// for stupidity
 		"/public/*": async (req) => {
