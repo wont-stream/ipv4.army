@@ -3,6 +3,7 @@ import { Image } from "@/web/components/ui/image";
 import { Label } from "@/web/components/ui/label";
 
 import "./index.css";
+import { Link } from "../../ui/link";
 
 export const Friends = () => {
 	return (
@@ -10,7 +11,7 @@ export const Friends = () => {
 			<Label>Friends</Label>
 			<div className="friends">
 				{friends.people.map((friend) => (
-					<a
+					<Link
 						key={friend.name}
 						className="friend"
 						href={`${friend.href}?ref=ipv4.army`}
@@ -25,7 +26,7 @@ export const Friends = () => {
 							width={84}
 							height={84}
 						/>
-					</a>
+					</Link>
 				))}
 			</div>
 		</div>

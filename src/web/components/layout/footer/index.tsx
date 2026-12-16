@@ -1,4 +1,5 @@
 import { site } from "@/data/site";
+import { Link } from "@/web/components/ui/link";
 import "./index.css";
 
 export const Footer = () => {
@@ -10,9 +11,7 @@ export const Footer = () => {
 				</p>
 			</div>
 			<div className="copyright">
-				<a href={site.githubRepoUrl} target="_blank" rel="noreferrer">
-					Source
-				</a>
+				<Link href={site.githubRepoUrl}>Source</Link>
 			</div>
 		</footer>
 	);
