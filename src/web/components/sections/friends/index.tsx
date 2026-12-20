@@ -14,7 +14,7 @@ export const Friends = () => {
 					<Link
 						key={friend.name}
 						className="friend"
-						href={`${friend.href}?ref=ipv4.army`}
+						href={`https://ipv4.army/r/${friend.name.toLowerCase()}`}
 						target="_blank"
 						rel="noreferrer"
 						aria-label={`Visit ${friend.name}'s website`}

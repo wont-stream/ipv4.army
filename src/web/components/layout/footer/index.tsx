@@ -11,7 +11,7 @@ export const Footer = () => {
 				</p>
 			</div>
 			<div className="copyright">
-				<Link href={site.githubRepoUrl}>Source</Link>
+				<Link href="https://ipv4.army/r/repo">Source</Link>
 			</div>
 		</footer>
 	);
