@@ -13,7 +13,7 @@ export const redirects = {
 	mohammad: "https://github.com/vMohammad24",
 
 	// socials
-	kick: "https://kick.com/ipv4_army",
+	kick: "https://kick.com/ipv4-army",
 	twitch: "https://twitch.tv/ipv4_army",
 	youtube: "https://youtube.com/@ipv4-army",
 	instagram: "https://instagram.com/s_euro_th",
