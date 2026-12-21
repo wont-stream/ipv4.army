@@ -4,7 +4,7 @@ export const redirects = {
 	gh: "https://github.com/sponsors/wont-stream",
 
 	// friends
-	caleb: "https://billing.veyronodes.com/aff.php?aff=3",
+	caleb: "https://elevatedservers.net/?ref=ipv4_army",
 	serstars: "https://github.com/serstars",
 	creations: "https://creations.works",
 	krystal: "https://krystal.thororen.com",
@@ -25,6 +25,6 @@ export const redirects = {
 
 	// etc
 	topgg: "https://top.gg/bot/1551017561447997621",
-	veyro: "https://billing.veyronodes.com/aff.php?aff=3",
+	veyro: "https://elevatedservers.net/?ref=ipv4_army",
 	repo: "https://heliopolis.live/seth/ipv4.army",
 };
