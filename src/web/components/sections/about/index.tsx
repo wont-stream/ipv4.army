@@ -32,16 +32,18 @@ export const About = () => {
 				>
 					he/him
 				</Chip>
-				<Chip
-					icons={{
-						default: <NestClockFarsightAnalog title="Clock Icon" />,
-						hovered: (
-							<NestClockFarsightAnalogFill title="Clock Icon Icon Filled" />
-						),
-					}}
-				>
-					<Time />
-				</Chip>
+				<Link href="https://timezone.creations.works" target="_blank">
+					<Chip
+						icons={{
+							default: <NestClockFarsightAnalog title="Clock Icon" />,
+							hovered: (
+								<NestClockFarsightAnalogFill title="Clock Icon Icon Filled" />
+							),
+						}}
+					>
+						<Time />
+					</Chip>
+				</Link>
 				<Chip
 					icons={{
 						default: <LocationOn title="Location Icon" />,

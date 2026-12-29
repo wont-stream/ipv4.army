@@ -1,49 +1,37 @@
-import { BsJavascript, BsTypescript } from "react-icons/bs";
-import { SiBun, SiReact } from "react-icons/si";
-import { VscVscode, VscVscodeOutline } from "react-icons/vsc";
+import { toolings } from "@/data/toolings";
 import { Card } from "@/web/components/ui/card";
 import { Chip, ChipBag } from "@/web/components/ui/chip";
 import { Label } from "@/web/components/ui/label";
+import { Link } from "../../ui/link";
 
 export const Tools = () => {
 	return (
 		<Card>
 			<Label>IDEs</Label>
 			<ChipBag>
-				<Chip
-					icons={{
-						default: <VscVscodeOutline title="Visual Studio Code Icon" />,
-						hovered: <VscVscode title="Visual Studio Code Icon Filled" />,
-					}}
-				>
-					Visual Studio Code
-				</Chip>
+				{toolings.ides.map((chip) => (
+					<Link key={chip.name} href={chip.href} target="_blank">
+						<Chip icons={chip.icon}>{chip.name}</Chip>
+					</Link>
+				))}
 			</ChipBag>
 
 			<Label>Language</Label>
 			<ChipBag>
-				<Chip icons={{ default: <BsTypescript title="TypeScript Icon" /> }}>
-					TypeScript
-				</Chip>
-				<Chip
-					icons={{
-						default: <BsJavascript title="JavaScript Icon" />,
-					}}
-				>
-					JavaScript
-				</Chip>
+				{toolings.languages.map((chip) => (
+					<Link key={chip.name} href={chip.href} target="_blank">
+						<Chip icons={chip.icon}>{chip.name}</Chip>
+					</Link>
+				))}
 			</ChipBag>
 
 			<Label>Frameworks</Label>
 			<ChipBag>
-				<Chip icons={{ default: <SiReact title="React Icon" /> }}>React</Chip>
-				<Chip
-					icons={{
-						default: <SiBun title="Bun Icon" />,
-					}}
-				>
-					Bun
-				</Chip>
+				{toolings.frameworks.map((chip) => (
+					<Link key={chip.name} href={chip.href} target="_blank">
+						<Chip icons={chip.icon}>{chip.name}</Chip>
+					</Link>
+				))}
 			</ChipBag>
 		</Card>
 	);

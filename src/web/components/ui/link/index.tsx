@@ -7,7 +7,7 @@ type Props = ComponentPropsWithoutRef<"a"> & {
 
 export const Link = ({ children, href, ...anchorProps }: Props) => {
 	return (
-		<a {...anchorProps} href={`${href}?utm_source=ipv4.army&ref=ipv4.army`}>
+		<a {...anchorProps} href={`${href}`}>
 			{children}
 		</a>
 	);
